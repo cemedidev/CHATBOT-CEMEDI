@@ -1,0 +1,379 @@
+{
+  "nombre": "CEDEMI",
+  "descripcion": "Empresa privada de servicios de salud creada en agosto de 2014, orientada al apoyo en el diagnóstico médico y la salud ocupacional.",
+  "fundacion": "agosto de 2014",
+  "ubicacion": {
+    "ciudad": "Machachi",
+    "canton": "Mejía",
+    "provincia": "Pichincha",
+    "calle": "Luis Cordero y Pérez Pareja",
+    "piso": "Segundo piso",
+    "barrio": "El Hospital",
+    "referencia": "Frente a la puerta principal de emergencias del Hospital de Machachi",
+    "mapa": "https://maps.app.goo.gl/AJnddpRxZ1uRB4mx6"
+  },
+  "horario": {
+    "entre_semana": "Lunes a viernes de 07:00 a 17:30",
+    "fin_de_semana": "Sábados y domingos de 08:00 a 12:30",
+    "feriados": "Feriados de 08:00 a 12:30"
+  },
+  "contacto": {
+    "telefono": null,
+    "email": null,
+    "nota": "El personal de CEDEMI debe confirmar teléfono y correo."
+  },
+  "plataformas": {
+    "laboratorio": {
+      "nombre": "Plataforma de estudios y resultados de laboratorio",
+      "url": "https://cedemi.labintweb.com/",
+      "descripcion": "Permite solicitar todos los estudios y revisar resultados de exámenes de laboratorio."
+    },
+    "imagenes": {
+      "nombre": "Plataforma de imágenes de rayos X",
+      "url": "https://st-vmcloud1.visualmedica.com/",
+      "descripcion": "Permite visualizar imágenes de estudios de rayos X."
+    }
+  },
+  "institucional": {
+    "mision": "Brindar servicios de diagnóstico médico con énfasis en seguridad y salud ocupacional. Nuestros procesos estandarizados respaldan resultados confiables mediante una amplia cartera de servicios, tecnología de punta, profesionales altamente capacitados y estándares que garantizan un resultado de calidad.",
+    "vision": "Llegar a ser una empresa de servicios de diagnóstico médico y salud ocupacional de mayor reconocimiento en el cantón Mejía para nuestros trabajadores, pacientes, clientes y visitantes.",
+    "principios": [
+      "Garantía",
+      "Confidencialidad",
+      "Responsabilidad",
+      "Calidad"
+    ]
+  },
+  "servicios": [
+    {
+      "id": "laboratorio",
+      "nombre": "Laboratorio clínico automatizado",
+      "resumen": "Tecnología de punta y altos estándares de calidad para resultados confiables.",
+      "keywords": [
+        "laboratorio",
+        "laboratorio clinico",
+        "analisis clinico",
+        "examen de laboratorio",
+        "examenes de laboratorio"
+      ],
+      "categorias": [
+        {
+          "nombre": "Análisis rutinarios",
+          "keywords": ["rutinario", "rutinarios", "analisis rutinarios"],
+          "items": [
+            {
+              "nombre": "Hematología",
+              "alias": ["examen de sangre", "examenes de sangre"]
+            },
+            {
+              "nombre": "Química sanguínea",
+              "alias": ["quimica sanguinea"]
+            },
+            {
+              "nombre": "Toxicología",
+              "alias": ["toxicologia", "prueba de toxicologia"]
+            },
+            {
+              "nombre": "Hormonas",
+              "alias": ["hormonas", "prueba hormonal", "pruebas hormonales"]
+            },
+            {
+              "nombre": "Marcadores tumorales",
+              "alias": ["marcadores tumorales", "marcador tumoral"]
+            }
+          ]
+        },
+        {
+          "nombre": "Microbiología",
+          "keywords": ["microbiologia", "cultivo", "cultivos"],
+          "items": [
+            {
+              "nombre": "Cultivos de orina",
+              "alias": ["cultivo de orina", "examen de orina", "examenes de orina"]
+            },
+            {
+              "nombre": "Cultivos de heces",
+              "alias": ["cultivo de heces", "examen de heces"]
+            },
+            {
+              "nombre": "Cultivos de muestras de secreciones",
+              "alias": ["cultivo de secreciones", "cultivos de secreciones"]
+            }
+          ]
+        },
+        {
+          "nombre": "Patología",
+          "keywords": ["patologia", "biopsia", "biopsias"],
+          "items": [
+            {
+              "nombre": "Análisis de biopsias",
+              "alias": ["biopsia", "biopsias", "analisis de biopsia"]
+            },
+            {
+              "nombre": "Papanicolau",
+              "alias": ["papanicolau", "papanicolaou"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecografia",
+      "nombre": "Ecografía general y obstétrica",
+      "keywords": ["ecografia", "ecografias", "ultrasonido", "ultrasonidos"],
+      "categorias": [
+        {
+          "nombre": "Ecografías abdominales",
+          "keywords": ["abdominal", "abdomen", "vesicula", "prostata"],
+          "items": [
+            {
+              "nombre": "Abdomen superior",
+              "alias": ["abdomen superior"]
+            },
+            {
+              "nombre": "Abdomen inferior",
+              "alias": ["abdomen inferior"]
+            },
+            {
+              "nombre": "Ecografía vesicular",
+              "alias": ["vesicula", "vesicular"]
+            },
+            {
+              "nombre": "Ecografía prostática",
+              "alias": ["prostata", "prostatica"]
+            }
+          ]
+        },
+        {
+          "nombre": "Ecografías ginecológicas y obstétricas",
+          "keywords": [
+            "ginecologica",
+            "ginecologicas",
+            "obstetrica",
+            "obstetricas",
+            "embarazo",
+            "embarazada",
+            "embarazadas"
+          ],
+          "items": [
+            {
+              "nombre": "Control del embarazo",
+              "alias": ["control de embarazo"]
+            },
+            {
+              "nombre": "Ecografía transvaginal",
+              "alias": ["transvaginal"]
+            },
+            {
+              "nombre": "Ecografía pélvica",
+              "alias": ["pelvica"]
+            },
+            {
+              "nombre": "Ecografía morfológica",
+              "alias": ["morfologica"]
+            },
+            {
+              "nombre": "Ecografía cromosómica",
+              "alias": ["cromosomica"]
+            },
+            {
+              "nombre": "Ecografía Doppler",
+              "alias": []
+            }
+          ]
+        },
+        {
+          "nombre": "Estudios Doppler",
+          "keywords": ["doppler"],
+          "items": [
+            {
+              "nombre": "Doppler de carótidas",
+              "alias": ["carotida", "carotidas"]
+            },
+            {
+              "nombre": "Doppler renal",
+              "alias": ["doppler renal"]
+            },
+            {
+              "nombre": "Doppler testicular",
+              "alias": ["doppler testicular"]
+            },
+            {
+              "nombre": "Doppler de miembros superiores",
+              "alias": ["miembros superiores"]
+            },
+            {
+              "nombre": "Doppler de miembros inferiores",
+              "alias": ["miembros inferiores"]
+            }
+          ]
+        },
+        {
+          "nombre": "Otras ecografías",
+          "keywords": [
+            "musculo esqueletica",
+            "mama",
+            "mamaria",
+            "tiroides",
+            "transfontanelar",
+            "tejidos blandos"
+          ],
+          "items": [
+            {
+              "nombre": "Ecografía músculo esquelética",
+              "alias": ["musculo esqueletica", "musculo"]
+            },
+            {
+              "nombre": "Ecografía de mama",
+              "alias": ["ecografia de mama", "ecografia mamaria", "mamaria"]
+            },
+            {
+              "nombre": "Ecografía de tiroides",
+              "alias": ["tiroides"]
+            },
+            {
+              "nombre": "Ecografía transfontanelar",
+              "alias": ["transfontanelar"]
+            },
+            {
+              "nombre": "Ecografía de tejidos blandos",
+              "alias": ["tejidos blandos"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rayos_x_dental",
+      "nombre": "Estudios de rayos X dentales",
+      "keywords": [
+        "rayos x dental",
+        "radiografia dental",
+        "radiografias dentales",
+        "dental"
+      ],
+      "categorias": [
+        {
+          "nombre": "Radiografías dentales",
+          "keywords": ["dental", "diente", "dientes", "odontologia", "odontologica"],
+          "items": [
+            {
+              "nombre": "Rx panorámica",
+              "alias": ["panoramica", "radiografia panoramica", "rx panoramica"]
+            },
+            {
+              "nombre": "Rx periapicales",
+              "alias": ["periapical", "periapicales", "rx periapicales"]
+            },
+            {
+              "nombre": "Rx cefálica",
+              "alias": ["cefalica", "rx cefalica"]
+            },
+            {
+              "nombre": "Rx oclusales",
+              "alias": ["oclusal", "oclusales", "rx oclusales"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rayos_x",
+      "nombre": "Estudios de rayos X corporales",
+      "nota": "También ofrecemos radiografías dentales.",
+      "keywords": ["rayos x", "rayos equis", "radiografia", "radiografias", "rx"],
+      "categorias": [
+        {
+          "nombre": "Radiografías corporales",
+          "keywords": [],
+          "items": [
+            {
+              "nombre": "Radiografía abdominal",
+              "alias": [
+                "radiografia abdominal",
+                "radiografia de abdomen",
+                "rayos x de abdomen"
+              ]
+            },
+            {
+              "nombre": "Radiografía de tórax",
+              "alias": [
+                "radiografia de torax",
+                "radiografia de pecho",
+                "rayos x de torax",
+                "rayos x de pecho"
+              ]
+            },
+            {
+              "nombre": "Radiografía de manos",
+              "alias": [
+                "radiografia de manos",
+                "radiografia de mano",
+                "rayos x de manos",
+                "rayos x de mano"
+              ]
+            },
+            {
+              "nombre": "Radiografía de columna",
+              "alias": [
+                "radiografia de columna",
+                "radiografia de la columna",
+                "rayos x de columna"
+              ]
+            },
+            {
+              "nombre": "Radiografía de la pelvis (adultos y niños)",
+              "alias": [
+                "radiografia de pelvis",
+                "radiografia de la pelvis",
+                "rayos x de pelvis"
+              ]
+            },
+            {
+              "nombre": "Radiografía para senos paranasales",
+              "alias": [
+                "radiografia de senos paranasales",
+                "radiografia para senos paranasales",
+                "rayos x de senos paranasales"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complementarios",
+      "nombre": "Estudios complementarios",
+      "keywords": [
+        "estudios complementarios",
+        "examenes complementarios",
+        "complementario",
+        "complementarios"
+      ],
+      "categorias": [
+        {
+          "nombre": "Estudios complementarios",
+          "keywords": [],
+          "items": [
+            {
+              "nombre": "Audiometría",
+              "alias": ["audiometria", "audiometrias"]
+            },
+            {
+              "nombre": "Espirometría",
+              "alias": ["espirometria", "espirometrias"]
+            },
+            {
+              "nombre": "Optometría",
+              "alias": ["optometria", "optometrias"]
+            },
+            {
+              "nombre": "Electrocardiograma",
+              "alias": ["electrocardiograma", "electrocardiogramas", "ecg"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEDEMI Bot - Prueba web</title>
+  <style>
+    :root {
+      --green: #075e54;
+      --green-light: #128c7e;
+      --bubble-user: #dcf8c6;
+      --bg: #e5ddd5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0b3d36, #128c7e);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding: 16px;
+    }
+
+    .phone {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 90vh;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+      animation: appear 0.15s ease-out;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #fff;
+      color: #111;
+      border-top-left-radius: 2px;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: var(--bubble-user);
+      color: #111;
+      border-top-right-radius: 2px;
+    }
+
+    .bubble a {
+      color: #075e54;
+      font-weight: 600;
+    }
+
+    .typing {
+      color: #666;
+      font-style: italic;
+    }
+
+    #chat:empty::before {
+      content: "Escribe un mensaje para comenzar";
+      margin: auto;
+      color: #7f938e;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .menu-bar {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: -2px;
+      padding: 9px 14px;
+      border: 1px solid #cfded9;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .menu-bar:hover { background: #eaf7f3; }
+
+    .menu-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .menu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 31;
+      display: flex;
+      flex-direction: column;
+      max-height: 82%;
+      border-radius: 22px 22px 0 0;
+      background: #fff;
+      box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.22);
+      transform: translateY(100%);
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s;
+    }
+
+    .menu-sheet.open {
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .menu-handle {
+      width: 38px;
+      height: 4px;
+      flex-shrink: 0;
+      margin: 10px auto 2px;
+      border-radius: 999px;
+      background: #d4d4d4;
+    }
+
+    .menu-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-view[hidden] { display: none; }
+
+    .menu-header {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px;
+      align-items: center;
+      padding: 2px 14px 10px;
+      border-bottom: 1px solid #eeeeee;
+      flex-shrink: 0;
+    }
+
+    .menu-header h2 {
+      margin: 0;
+      color: #1f1f1f;
+      font-size: 21px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .menu-close,
+    .menu-back {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: none;
+      border-radius: 50%;
+      background: none;
+      color: #1f1f1f;
+      cursor: pointer;
+    }
+
+    .menu-close:hover,
+    .menu-back:hover { background: #f2f2f2; }
+
+    .menu-close:focus-visible,
+    .menu-back:focus-visible {
+      outline: 2px solid var(--green-light);
+      outline-offset: -2px;
+    }
+
+    .menu-list {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .menu-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border: none;
+      border-bottom: 1px solid #efefef;
+      background: #fff;
+      color: #1f1f1f;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .menu-option:last-child { border-bottom: none; }
+    .menu-option:hover { background: #f7f7f7; }
+    .menu-option:focus-visible {
+      outline: 2px solid var(--green-light);
+      outline-offset: -2px;
+    }
+
+    .menu-radio {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      border: 1.8px solid #8a8a8a;
+      border-radius: 50%;
+    }
+
+    .menu-chevron {
+      flex-shrink: 0;
+      color: #8a8a8a;
+    }
+
+    .menu-footer {
+      flex-shrink: 0;
+      padding: 12px 16px 15px;
+      border-top: 1px solid #eeeeee;
+      color: #8a8a8a;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #f0f0f0;
+    }
+
+    #input {
+      flex: 1;
+      border: none;
+      border-radius: 20px;
+      padding: 11px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #input:disabled { opacity: 0.6; }
+
+    button[type="submit"] {
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      background: var(--green-light);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    button[type="submit"]:disabled { opacity: 0.6; cursor: wait; }
+
+    footer {
+      background: #f0f0f0;
+      color: #777;
+      font-size: 10px;
+      text-align: center;
+      padding: 0 12px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header>
+      <div class="avatar">CD</div>
+      <div>
+        <h1>CEDEMI</h1>
+        <p>Asistente virtual - prueba web</p>
+      </div>
+    </header>
+
+    <main id="chat" data-welcome="__DEMO_WELCOME__" aria-live="polite"></main>
+
+    <form id="form">
+      <input id="input" type="text" placeholder="Escribe tu consulta..." autocomplete="off" />
+      <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+
+    <footer>Prueba local: no envía mensajes a WhatsApp ni guarda datos.</footer>
+
+    <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+
+    <section class="menu-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle" aria-hidden="true">
+      <div class="menu-handle" aria-hidden="true"></div>
+
+      <div class="menu-view" id="menuMainView">
+        <div class="menu-header">
+          <button class="menu-close" id="menuClose" type="button" aria-label="Cerrar menú">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+          <h2 id="menuTitle">Menú Principal</h2>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="menu-list">
+          <button class="menu-option" id="servicesOption" type="button" data-submenu="servicios" aria-haspopup="true" aria-expanded="false">
+            <span>📁 Servicios</span>
+            <svg class="menu-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M9 6l6 6-6 6"></path>
+            </svg>
+          </button>
+          <button class="menu-option" type="button" data-value="horario" data-label="Horarios">
+            <span>🕒 Horarios</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+          <button class="menu-option" type="button" data-value="ubicacion" data-label="Ubicación">
+            <span>📍 Ubicación</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+          <button class="menu-option" type="button" data-value="humano" data-label="Atención al Paciente">
+            <span>🙋 Atención al Paciente</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="menu-footer">Toca para seleccionar un elemento</div>
+      </div>
+
+      <div class="menu-view" id="menuServicesView" hidden>
+        <div class="menu-header">
+          <button class="menu-back" id="menuBack" type="button" aria-label="Volver al menú principal">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6"></path>
+            </svg>
+          </button>
+          <h2 id="servicesTitle">Servicios</h2>
+          <button class="menu-close" id="menuCloseServices" type="button" aria-label="Cerrar menú">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="menu-list">
+          <button class="menu-option" type="button" data-value="laboratorio" data-label="Laboratorio Clínico">
+            <span>🧪 Laboratorio Clínico</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+          <button class="menu-option" type="button" data-value="ecografias" data-label="Ecografías">
+            <span>🩺 Ecografías</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+          <button class="menu-option" type="button" data-value="rayos x corporales" data-label="Rayos X Corporales">
+            <span>🩻 Rayos X Corporales</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+          <button class="menu-option" type="button" data-value="rayos x dentales" data-label="Rayos X Dentales">
+            <span>🦷 Rayos X Dentales</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+          <button class="menu-option" type="button" data-value="estudios complementarios" data-label="Estudios Complementarios">
+            <span>📋 Estudios Complementarios</span>
+            <span class="menu-radio" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="menu-footer">Toca para seleccionar un elemento</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const sendButton = form.querySelector("button");
+    const menuOverlay = document.getElementById("menuOverlay");
+    const menuSheet = document.getElementById("menuSheet");
+    const menuMainView = document.getElementById("menuMainView");
+    const menuServicesView = document.getElementById("menuServicesView");
+    const servicesOption = document.getElementById("servicesOption");
+    const menuClose = document.getElementById("menuClose");
+    const menuCloseServices = document.getElementById("menuCloseServices");
+    const menuBack = document.getElementById("menuBack");
+    let busy = false;
+    let menuBar = null;
+
+    function renderInline(element, text) {
+      const formatPattern = /(\*([^*\n]+?)\*|_([^_\n]+?)_|~([^~\n]+?)~)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = formatPattern.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          element.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+        let node;
+        if (match[2] !== undefined) {
+          node = document.createElement("strong");
+          node.textContent = match[2];
+        } else if (match[3] !== undefined) {
+          node = document.createElement("em");
+          node.textContent = match[3];
+        } else {
+          node = document.createElement("s");
+          node.textContent = match[4];
+        }
+        element.appendChild(node);
+        lastIndex = match.index + match[0].length;
+      }
+
+      if (lastIndex < text.length) {
+        element.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    function renderText(element, text) {
+      const urlPattern = /(https?:\/\/[^\s)]+)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = urlPattern.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          renderInline(element, text.slice(lastIndex, match.index));
+        }
+        const link = document.createElement("a");
+        link.href = match[0];
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = match[0];
+        element.appendChild(link);
+        lastIndex = match.index + match[0].length;
+      }
+
+      renderInline(element, text.slice(lastIndex));
+    }
+
+    function addMessage(text, sender) {
+      const bubble = document.createElement("div");
+      bubble.className = "bubble " + sender;
+      renderText(bubble, text);
+      chat.appendChild(bubble);
+      chat.scrollTop = chat.scrollHeight;
+      return bubble;
+    }
+
+    function getMenuBar() {
+      if (menuBar) return menuBar;
+
+      menuBar = document.createElement("button");
+      menuBar.className = "menu-bar";
+      menuBar.type = "button";
+      menuBar.setAttribute("aria-haspopup", "dialog");
+      menuBar.setAttribute("aria-expanded", "false");
+      menuBar.setAttribute("aria-controls", "menuSheet");
+      menuBar.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <span>Menú Principal</span>
+      `;
+
+      menuBar.addEventListener("click", () => {
+        if (menuSheet.classList.contains("open")) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      return menuBar;
+    }
+
+    function showMenuBar() {
+      chat.appendChild(getMenuBar());
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function showMainView({ focusServices = false } = {}) {
+      menuServicesView.hidden = true;
+      menuMainView.hidden = false;
+      menuSheet.setAttribute("aria-labelledby", "menuTitle");
+      servicesOption.setAttribute("aria-expanded", "false");
+
+      if (focusServices) {
+        servicesOption.focus();
+      }
+    }
+
+    function showServicesView() {
+      menuMainView.hidden = true;
+      menuServicesView.hidden = false;
+      menuSheet.setAttribute("aria-labelledby", "servicesTitle");
+      servicesOption.setAttribute("aria-expanded", "true");
+
+      const firstOption = menuServicesView.querySelector(".menu-option");
+      if (firstOption) {
+        firstOption.focus();
+      }
+    }
+
+    function openMenu() {
+      if (!menuBar) return;
+
+      showMainView();
+      menuOverlay.classList.add("open");
+      menuSheet.classList.add("open");
+      menuOverlay.setAttribute("aria-hidden", "false");
+      menuSheet.setAttribute("aria-hidden", "false");
+      menuBar.setAttribute("aria-expanded", "true");
+      servicesOption.focus();
+    }
+
+    function closeMenu({ restoreFocus = false } = {}) {
+      menuOverlay.classList.remove("open");
+      menuSheet.classList.remove("open");
+      menuOverlay.setAttribute("aria-hidden", "true");
+      menuSheet.setAttribute("aria-hidden", "true");
+
+      servicesOption.setAttribute("aria-expanded", "false");
+
+      if (menuBar) {
+        menuBar.setAttribute("aria-expanded", "false");
+        if (restoreFocus) {
+          menuBar.focus();
+        }
+      }
+    }
+
+    async function sendMessage(text, payload = text) {
+      const content = text.trim();
+      const request = String(payload).trim();
+      if (!content || !request || busy) return;
+
+      closeMenu();
+      busy = true;
+      input.disabled = true;
+      sendButton.disabled = true;
+
+      addMessage(content, "user");
+      input.value = "";
+
+      const typing = addMessage("Escribiendo...", "bot");
+      typing.classList.add("typing");
+
+      try {
+        const response = await fetch("/demo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: request }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Error " + response.status);
+        }
+
+        const data = await response.json();
+        typing.remove();
+        addMessage(data.reply, "bot");
+
+        showMenuBar();
+      } catch (error) {
+        typing.remove();
+        addMessage("No pude conectar con el servidor. Revisa que uvicorn esté corriendo.", "bot");
+      } finally {
+        busy = false;
+        input.disabled = false;
+        sendButton.disabled = false;
+        input.focus();
+      }
+    }
+
+    addMessage(chat.dataset.welcome, "bot");
+    showMenuBar();
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+
+    menuClose.addEventListener("click", () => {
+      closeMenu({ restoreFocus: true });
+    });
+
+    menuCloseServices.addEventListener("click", () => {
+      closeMenu({ restoreFocus: true });
+    });
+
+    menuBack.addEventListener("click", () => {
+      showMainView({ focusServices: true });
+    });
+
+    menuOverlay.addEventListener("click", () => {
+      closeMenu({ restoreFocus: true });
+    });
+
+    menuSheet.addEventListener("click", (event) => {
+      const submenu = event.target.closest("[data-submenu]");
+      if (submenu) {
+        showServicesView();
+        return;
+      }
+
+      const option = event.target.closest(".menu-option");
+      if (!option || !option.dataset.value) return;
+
+      closeMenu();
+      sendMessage(option.dataset.label, option.dataset.value);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu({ restoreFocus: true });
+      }
+    });
+  </script>
+</body>
+</html>
