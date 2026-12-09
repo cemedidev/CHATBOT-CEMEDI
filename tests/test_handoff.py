@@ -23,9 +23,12 @@ def test_traspaso_inactividad_y_reactivacion(monkeypatch, tmp_path):
 
     monkeypatch.setattr(handoff, "send_text", send)
 
-    async def webhook(client, label, text="", *, operator=False, sender=phone, user_id=None):
+    async def webhook(client, label, text="", *, operator=False, sender=phone, user_id=None, menu_row=None):
         event = {"id": label, "timestamp": str(int(clock.time())), "type": "text",
                  "text": {"body": text}}
+        if menu_row:
+            event["type"] = "interactive"
+            event["interactive"] = {"type": "list_reply", "list_reply": {"id": menu_row}}
         if sender:
             event["to" if operator else "from"] = sender
         if user_id:
@@ -44,7 +47,7 @@ def test_traspaso_inactividad_y_reactivacion(monkeypatch, tmp_path):
             async with main.lifespan(main.app):
                 await webhook(client, "handoff.services", "Buenos dias, que servicios tienen?")
                 assert "Laboratorio" in sent[-1][1]
-                await webhook(client, "handoff.request", "Quiero hablar con una persona")
+                await webhook(client, "handoff.request", menu_row="menu:6")
                 assert sent[-1] == (phone, handoff.CONFIRMATION)
                 await webhook(client, "handoff.request", "Quiero hablar con una persona")
                 clock.elapsed = 1801

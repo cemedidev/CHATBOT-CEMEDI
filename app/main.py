@@ -15,7 +15,7 @@ from pydantic import BaseModel
 
 from . import config
 from .handoff import Handoff
-from .router import build_reply
+from .router import MENU_OPTIONS, build_reply
 
 logging.basicConfig(
     level=logging.INFO,
@@ -188,6 +188,14 @@ def extract_messages(payload: dict) -> List[dict]:
 
                 if message.get("type") == "text":
                     text = message.get("text", {}).get("body", "")
+                elif message.get("type") == "interactive":
+                    selection = message.get("interactive", {})
+                    if selection.get("type") != "list_reply":
+                        continue
+                    row_id = selection.get("list_reply", {}).get("id", "")
+                    prefix, _, text = row_id.partition(":")
+                    if prefix != "menu" or text not in MENU_OPTIONS:
+                        continue
                 else:
                     text = ""
 

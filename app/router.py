@@ -530,6 +530,10 @@ def build_service_reply(service: dict, context: dict, respuestas: dict) -> str:
 
 
 def build_reply(text: str) -> str:
+    return resolve_reply(text)[1]
+
+
+def resolve_reply(text: str) -> tuple[str, str]:
     clinica, respuestas = load_data()
     context = build_context(clinica)
     normalized = normalize(text)
@@ -539,7 +543,7 @@ def build_reply(text: str) -> str:
     if intent is None:
         service = find_service(normalized, clinica)
         if service:
-            return build_service_reply(service, context, respuestas)
+            return "servicio", build_service_reply(service, context, respuestas)
 
         if any(contains_keyword(normalized, keyword) for keyword in KEYWORDS["servicios"]):
             intent = "servicios"
@@ -555,7 +559,7 @@ def build_reply(text: str) -> str:
         template = respuestas.get(intent, respuestas["fallback"])
 
     try:
-        return template.format(**context)
+        return intent, template.format(**context)
     except KeyError:
         logger.exception("Plantilla con marcador desconocido: %s", intent)
-        return respuestas["fallback"].format(**context)
+        return "fallback", respuestas["fallback"].format(**context)

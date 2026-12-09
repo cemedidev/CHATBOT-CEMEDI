@@ -74,7 +74,16 @@ def test_webhook_reintenta_solo_envios_fallidos(monkeypatch, tmp_path):
     recipients = ("593900000001", "593900000002")
 
     def graph_response(request):
-        recipient = json.loads(request.content)["to"]
+        message = json.loads(request.content)
+        recipient = message["to"]
+        assert message["type"] == "interactive"
+        menu = message["interactive"]
+        assert menu["type"] == "list"
+        assert menu["action"]["button"] == "Ver menú"
+        rows = menu["action"]["sections"][0]["rows"]
+        assert [row["id"] for row in rows] == [f"menu:{number}" for number in range(1, 8)]
+        assert all(len(row["title"]) <= 24 for row in rows)
+        assert "Bienvenido" in menu["body"]["text"]
         calls.append(recipient)
         status = 503 if recipient == recipients[1] and calls.count(recipient) == 1 else 200
         return httpx.Response(status)

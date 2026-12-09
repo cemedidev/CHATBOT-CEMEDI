@@ -5,8 +5,8 @@ import time
 from contextlib import closing
 
 from . import config
-from .router import build_reply, detect_intent, normalize
-from .whatsapp import send_text
+from .router import resolve_reply
+from .whatsapp import send_menu, send_text
 
 logger = logging.getLogger(__name__)
 CONFIRMATION = "Te atenderá una persona de CEMEDI por este mismo chat."
@@ -93,11 +93,15 @@ class Handoff:
                     row["operator_at"], max(timestamp, row["customer_at"] or 0),
                 )
                 return
-            if detect_intent(normalize(text)) == "humano":
+            intent, reply = resolve_reply(text)
+            if intent == "humano":
                 await self._send(phone, user_id, CONFIRMATION)
                 self._save(chat, phone, user_id, None, timestamp)
                 return
-            await self._send(phone, user_id, build_reply(text))
+            if intent == "bienvenida":
+                await send_menu(phone, reply, user_id=user_id)
+                return
+            await self._send(phone, user_id, reply)
 
     async def operator_message(self, phone, user_id, timestamp=None):
         chat = self._chat_key(phone, user_id)
