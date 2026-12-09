@@ -82,7 +82,9 @@ def test_webhook_reintenta_solo_envios_fallidos(monkeypatch, tmp_path):
         assert menu["action"]["button"] == "Ver menú"
         rows = menu["action"]["sections"][0]["rows"]
         assert [row["id"] for row in rows] == [f"menu:{number}" for number in range(1, 8)]
-        assert all(len(row["title"]) <= 24 for row in rows)
+        assert rows[0]["title"] == "📁 Servicios"
+        assert rows[5]["title"] == "🙋 Hablar con recepción"
+        assert all(len(row["title"].encode("utf-16-le")) // 2 <= 24 for row in rows)
         assert "Bienvenido" in menu["body"]["text"]
         calls.append(recipient)
         status = 503 if recipient == recipients[1] and calls.count(recipient) == 1 else 200

@@ -7,13 +7,13 @@ MAX_TEXT_LENGTH = 4096
 
 
 MENU_TITLES = {
-    "servicios": "Servicios",
-    "horario": "Horarios",
-    "ubicacion": "Ubicación",
-    "plataformas": "Consultar resultados",
-    "domicilio": "Atención a domicilio",
-    "humano": "Hablar con una persona",
-    "privacidad": "Privacidad",
+    "servicios": "📁 Servicios",
+    "horario": "🕒 Horarios",
+    "ubicacion": "📍 Ubicación",
+    "plataformas": "📋 Consultar resultados",
+    "domicilio": "🏠 Atención a domicilio",
+    "humano": "🙋 Hablar con recepción",
+    "privacidad": "🔒 Privacidad",
 }
 
 
